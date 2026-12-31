@@ -4,7 +4,7 @@
   const set = (k, v) => { try { localStorage.setItem(name(k), v); } catch {} };
   const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
   const load = async () => {
-    const k = location.hash.slice(1) || get("k");
+    const k = location.hash.slice(1).split(".")[0] || get("k");
     if (!k) throw new Error("–");
     const res = await fetch(`d?${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
